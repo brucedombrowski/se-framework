@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+*~
+
+# local LLM payloads — never commit weights
+payload/
+*.gguf
+
+# Pages build output (scripts/build-site.sh)
+_site/
+
+# private pattern list for scripts/sensitivity-check.py — never commit
+.sensitive-patterns

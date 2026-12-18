@@ -1,0 +1,189 @@
+# Loop policy: the Dev Lead's tunable choices.
+#
+# TEMPLATE. Copy to docs/loop-policy.toml in the adopting repo, beside
+# docs/agent-contract.md (from templates/agent-contract.md), and commit it to
+# main. Delete this paragraph. The values below are working defaults: two
+# agents, an owner who answers within days, a five-minute tick. Check
+# [model_policy] against the models the account can run, and set
+# owner.availability to what is true.
+#
+# The Dev Lead reads this file at the start of every tick (step 0 of the loop
+# in docs/agent-contract.md) and follows the values it finds. The version on
+# main is the one in force. The owner tunes
+# it through the Product Owner. The goal the knobs serve, in the owner's words:
+#
+#     Maximize gains in the shortest time, with the least human input.
+#
+# The hard rules are NOT here and can't be tuned here: signatures, merge only
+# when the checks pass, never close, never merge for workers, local
+# resources only, no billed runs. They live in the contract (rules 1-7),
+# with their two written exceptions.
+#
+# Each knob's comment gives: allowed values, what it changes in the loop, and
+# how a change is applied.
+#   set: direct  The Product Owner files an issue titled
+#                "Knob: <section.key> = <value>" with the `knob-change`
+#                label, one knob per issue. The Dev Lead edits this file on
+#                main, comments the diff on that issue and closes it.
+#   set: PR      Needs a pull request, like any other change.
+#
+# Each knob change is a change record: its issue, and its commit here. This file's git history is the change log:
+#   git log -p origin/main -- docs/loop-policy.toml
+# Every value below is `set: direct`. A PR is needed to add, remove or rename
+# a knob, to change a knob's allowed values or its meaning, or to set a value
+# outside the allowed values.
+#
+# Check that the file parses and see the values:
+#   python3 -c 'import tomllib,sys,json; print(json.dumps(tomllib.load(open(sys.argv[1],"rb")), indent=2))' docs/loop-policy.toml
+
+# ---------------------------------------------------------------------------
+# How fast to spend the usage budget.
+# ---------------------------------------------------------------------------
+[pacing]
+
+# Allowed: "front-load" | "even" | "conserve".  set: direct
+#   front-load  Fill capacity whenever eligible work exists. Running out
+#               before the reset is acceptable; the loop then stops.
+#   even        As front-load, but stop dispatching for the day once
+#               max_dispatches_per_day is reached.
+#   conserve    Effective capacity is 1, the daily cap applies, and only
+#               in-flight work is dispatched (no new issues).
+# Changes: steps 3 (Capacity) and 4 (Pick).
+mode = "front-load"
+
+# Allowed: integer 1-50.  set: direct
+# The loop can't read the usage meter, so "even" and "conserve" are paced by
+# counting dispatches per calendar day. Ignored under "front-load".
+# Changes: step 3.
+max_dispatches_per_day = 6
+
+# ---------------------------------------------------------------------------
+# How many background agents run at once.
+# ---------------------------------------------------------------------------
+[capacity]
+
+# Allowed: integer 0-3. 0 pauses dispatching; the loop still handles Inputs
+# and Merges.  set: direct
+# Changes: step 3.
+agents = 2
+
+# Allowed: integer 0-2, never above `agents`.  set: direct
+# The cap from the usage-limit warning until the limit resets.
+# Changes: steps 3 and 9.
+agents_at_limit_warning = 2
+
+# ---------------------------------------------------------------------------
+# Which model does which kind of task.
+# ---------------------------------------------------------------------------
+[model_policy]
+
+# Allowed: "fable" | "sonnet".  set: direct
+# Builds and research.
+# Changes: step 7 (Spawn).
+build = "fable"
+
+# Allowed: "fable" | "sonnet" | "haiku".  set: direct
+# Syncs, rebases, conflict resolution, citation checks and small doc edits.
+# Changes: step 7.
+mechanical = "sonnet"
+
+# Allowed: integer 0-200. 0 sends every edit to the `build` model.  set: direct
+# A doc edit of about this many lines or fewer counts as "small" and goes to
+# the `mechanical` model.
+# Changes: step 7.
+small_edit_max_lines = 20
+
+# Allowed: integer 0-20. 0 means always spawn an agent.  set: direct
+# A job of about this many commands or fewer is done inline by the main
+# session, with no agent.
+# Changes: steps 5 and 7.
+inline_max_commands = 5
+
+# ---------------------------------------------------------------------------
+# How much the loop may lean on the owner.
+# ---------------------------------------------------------------------------
+[owner]
+
+# Allowed: "present" | "limited" | "away".  set: direct
+#   present  Answers come within hours. blocked_risk_aversion applies as set.
+#   limited  Answers may take days. Prefer work that doesn't need the owner:
+#            blocked_risk_aversion is treated as at least "medium".
+#   away     Expect no answers. blocked_risk_aversion is treated as "high".
+# Changes: step 5 (Pre-dispatch gate).
+availability = "limited"
+
+# Allowed: integer 0-20.  set: direct
+# The most open issues that may carry `needs-input` because of a Dev Lead
+# question. At the cap, blocked_risk_aversion is treated as "high" until
+# the owner answers one. An agent that still ends BLOCKED may add one more;
+# the cap limits what gets dispatched, not what gets reported.
+# Changes: step 5.
+max_open_questions = 3
+
+# Allowed: "low" | "medium" | "high".  set: direct
+# How readily the pre-dispatch gate skips an issue that might end BLOCKED on
+# the owner. A skipped issue isn't parked or labelled; it's just passed over
+# this tick.
+#   low     Skip only when the gate finds a definite blocker.
+#   medium  Also skip when a block is likely: the issue asks the owner an open
+#           question, or needs a choice only the owner can make.
+#   high    Dispatch only what can be finished from the issue as written.
+# Changes: step 5 (Pre-dispatch gate).
+blocked_risk_aversion = "medium"
+
+# ---------------------------------------------------------------------------
+# What to pick first. A higher weight goes first; equal weights fall back to
+# the oldest issue. Weights order the queue. They aren't quotas: with a
+# capacity of 2 or 3, shares of slots would mean nothing.
+# ---------------------------------------------------------------------------
+[work_mix]
+
+# Allowed: integer 0-9 each. 0 means don't pick that class.  set: direct
+# in_flight: issues the owner has answered, restart recovery, rework of an
+# open PR. new: unassigned issues nobody has started.
+# Changes: step 4 (Pick).
+in_flight = 2
+new = 1
+
+# Allowed: integer 0-9 each. 0 means don't pick issues with that label.
+# set: direct
+# Applied within a class, by issue label. An issue with several of these
+# labels takes the highest weight. `other` covers issues with none of them.
+# All equal means oldest first.
+# Changes: step 4.
+[work_mix.label]
+bug = 1
+enhancement = 1
+documentation = 1
+other = 1
+
+# ---------------------------------------------------------------------------
+# How often the loop wakes up.
+# ---------------------------------------------------------------------------
+[idle_backoff]
+
+# Allowed: integer 1-60 (minutes).  set: direct
+# The cadence while there is work or a change to react to.
+# Changes: step 10.
+active_interval_minutes = 5
+
+# Allowed: integer 1-20. set: direct
+# Empty ticks in a row before backing off.
+# Changes: step 10.
+empty_ticks = 3
+
+# Allowed: integer from active_interval_minutes to 240 (minutes).  set: direct
+# The cadence while idle.
+# Changes: step 10.
+idle_interval_minutes = 30
+
+# ---------------------------------------------------------------------------
+# How often the loop reviews its own usage and gains.
+# ---------------------------------------------------------------------------
+[review_cadence]
+
+# Allowed: integer 1-50.  set: direct
+# Write a review after about this many dispatches. The usage-limit warning
+# always triggers one as well; that isn't tunable.
+# Changes: step 9 (Usage review).
+dispatches = 10

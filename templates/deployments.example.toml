@@ -1,0 +1,19 @@
+# deployments.toml: which version each site has installed.
+#
+# Copy to the repository root as deployments.toml and commit it.
+# `scripts/svd.sh --site <name>` reads it from the build commit and uses the
+# site's version as the baseline for section 3.3 of the SVD.
+#
+# The sites below are synthetic. svd.sh reads only this subset of TOML:
+#   - one [sites] table, each line  name = "ref"
+#   - name: letters, digits, - and _
+#   - ref: a tag or commit id, in double quotes, on one line
+#   - # comments, blank lines; other tables are skipped
+#
+# Update a site's line when the site confirms the installation, not when the
+# delivery is sent.
+
+[sites]
+north-depot = "v1.0.0"    # three releases behind
+east-annex  = "v1.3.0"
+west-lab    = "v1.4.0"

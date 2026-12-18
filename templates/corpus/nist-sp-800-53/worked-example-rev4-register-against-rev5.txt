@@ -1,0 +1,5 @@
+CM-2(1)  Reviews and Updates                    withdrawn  incorporated into CM-2 (Baseline Configuration)
+CM-3     Configuration Change Control           CHANGED
+CM-5(3)  Signed Components                      withdrawn  moved to CM-14 (Signed Components)
+CM-7(4)  Unauthorized Software / Blacklisting   CHANGED    title now Unauthorized Software — Deny-by-exception
+CM-8(5)  No Duplicate Accounting of Components  withdrawn  incorporated into CM-8 (System Component Inventory)

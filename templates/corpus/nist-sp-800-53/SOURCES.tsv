@@ -1,0 +1,5 @@
+# Pinned sources for this corpus entry. scripts/corpus-fetch.sh downloads and verifies them.
+# Licence: public domain in the United States, CC0 1.0 worldwide (LICENSE.md of usnistgov/oscal-content at the same commit).
+file	document	revision	url	sha256	bytes
+NIST_SP-800-53_rev4_catalog.json	NIST SP 800-53	4 (updates to 2015-01-22)	https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev4/json/NIST_SP-800-53_rev4_catalog.json	9324021d5d88aeb4ba8f52dd225321bbc64ccc52af0270f9c1b26f1be18ed8ea	5617142
+NIST_SP-800-53_rev5_catalog.json	NIST SP 800-53	5.2.0	https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json	64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb	10448237

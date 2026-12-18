@@ -1,0 +1,35 @@
+{
+  "document_id": "RISK-2026-001",
+  "title": "Repository Risk Register",
+  "version": "1.1",
+  "date": "2026-11-22",
+  "method": "NIST SP 800-30 Rev. 1. Each risk is a threat event stated as condition and consequence, rated before and after the controls that are requirements in REQ-2026-001.",
+  "scale": "Very Low | Low | Moderate | High | Very High, per NIST SP 800-30 Rev. 1 Appendix G (likelihood) and Appendix H (impact)",
+  "risks": [
+    {
+      "id": "RISK-1",
+      "title": "Standing issues used for recurring activities",
+      "statement": "If standing issues are used for recurring activities, then status reports misstate open work and threads grow unbounded, raising read cost for the owner and agents.",
+      "source": "Owner directive, issue #111 (2026-11-22). When the risk was recorded the condition already held: #71 (usage reviews) and #105 (knob changes) were open with no closure criteria.",
+      "likelihood": "High",
+      "impact": "Low",
+      "controls": [
+        "REQ-1.1",
+        "REQ-1.2"
+      ],
+      "control_note": "Closed on 2026-11-22 by removing the cause (DM-2026-002, PR #124). Usage reviews are now dated files under `docs/usage-reviews/`, and each knob change is a `knob-change` issue that is closed when applied, so no issue stays open for a recurring activity (REQ-1.1, REQ-1.2). History: while the risk was open it was accepted under DM-2026-001 with two controls, REQ-1.3 (the `standing` label) and REQ-1.4 (the loop and lists of open work left labelled issues out). Both requirements are now deleted, with their ids kept. The residual rating then was Low / Low; with the cause removed it is Very Low / Low.",
+      "residual_likelihood": "Very Low",
+      "residual_impact": "Low",
+      "response": "accept",
+      "owner": "Repository owner",
+      "status": "closed",
+      "review": "The trigger fired: the records-based solution (issue #111, Stage 2) merged as PR #124, before #71 or #105 reached 100 comments. The risk was reviewed then and closed. Reopen it, or record a new risk, if an issue is again kept open for a recurring activity.",
+      "references": [
+        "docs/DM-2026-001.md",
+        "docs/DM-2026-002.md",
+        "PR #124",
+        "#111"
+      ]
+    }
+  ]
+}

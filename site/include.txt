@@ -1,0 +1,18 @@
+# Explicit include list for the public GitHub Pages site.
+#
+# The repository is private; the site is public. Only the files named here
+# are published. scripts/build-site.sh copies each one into _site/ and
+# publishes nothing else, so adding a file to the site is a reviewed change
+# to this list. Before adding a line, read the file for CUI, PII,
+# employer-internal detail, internal URLs and email addresses.
+#
+# Format: <source path in the repo> <destination path under _site/>
+# Paths hold no spaces. Blank lines and lines starting with # are ignored.
+
+site/index.html                              index.html
+templates/requirements-viewer.html           templates/requirements-viewer.html
+
+# The synthetic example lands where the viewer's built-in default
+# (CONFIG.doc = "../requirements/REQ-2099-001.json") looks, so the viewer
+# works with no query string and the viewer file is published unmodified.
+templates/requirements-viewer-example.json   requirements/REQ-2099-001.json

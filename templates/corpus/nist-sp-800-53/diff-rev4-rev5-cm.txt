@@ -1,0 +1,118 @@
+CM-1      Configuration Management Policy and Procedures                 CHANGED
+CM-2      Baseline Configuration                                         CHANGED
+CM-2(1)   Reviews and Updates                                            withdrawn
+CM-2(2)   Automation Support for Accuracy / Currency                     CHANGED
+CM-2(3)   Retention of Previous Configurations                           CHANGED
+CM-2(6)   Development and Test Environments                              CHANGED
+CM-2(7)   Configure Systems, Components, or Devices for High-risk Areas  CHANGED
+CM-3      Configuration Change Control                                   CHANGED
+CM-3(1)   Automated Document / Notification / Prohibition of Changes     CHANGED
+CM-3(2)   Test / Validate / Document Changes                             CHANGED
+CM-3(3)   Automated Change Implementation                                CHANGED
+CM-3(4)   Security Representative                                        CHANGED
+CM-3(5)   Automated Security Response                                    CHANGED
+CM-3(6)   Cryptography Management                                        CHANGED
+CM-4      Security Impact Analysis                                       CHANGED
+CM-4(1)   Separate Test Environments                                     CHANGED
+CM-4(2)   Verification of Security Functions                             CHANGED
+CM-5      Access Restrictions for Change                                 CHANGED
+CM-5(1)   Automated Access Enforcement / Auditing                        CHANGED
+CM-5(2)   Review System Changes                                          withdrawn
+CM-5(3)   Signed Components                                              withdrawn
+CM-5(4)   Dual Authorization                                             CHANGED
+CM-5(5)   Limit Production / Operational Privileges                      CHANGED
+CM-5(6)   Limit Library Privileges                                       CHANGED
+CM-6      Configuration Settings                                         CHANGED
+CM-6(1)   Automated Central Management / Application / Verification      CHANGED
+CM-6(2)   Respond to Unauthorized Changes                                CHANGED
+CM-7      Least Functionality                                            CHANGED
+CM-7(1)   Periodic Review                                                CHANGED
+CM-7(2)   Prevent Program Execution                                      CHANGED
+CM-7(3)   Registration Compliance                                        CHANGED
+CM-7(4)   Unauthorized Software / Blacklisting                           CHANGED
+CM-7(5)   Authorized Software / Whitelisting                             CHANGED
+CM-8      Information System Component Inventory                         CHANGED
+CM-8(1)   Updates During Installations / Removals                        CHANGED
+CM-8(2)   Automated Maintenance                                          CHANGED
+CM-8(3)   Automated Unauthorized Component Detection                     CHANGED
+CM-8(4)   Accountability Information                                     CHANGED
+CM-8(5)   No Duplicate Accounting of Components                          withdrawn
+CM-8(6)   Assessed Configurations / Approved Deviations                  CHANGED
+CM-8(7)   Centralized Repository                                         CHANGED
+CM-8(8)   Automated Location Tracking                                    CHANGED
+CM-8(9)   Assignment of Components to Systems                            CHANGED
+CM-9      Configuration Management Plan                                  CHANGED
+CM-9(1)   Assignment of Responsibility                                   CHANGED
+CM-10     Software Usage Restrictions                                    CHANGED
+CM-10(1)  Open Source Software                                           CHANGED
+CM-11     User-installed Software                                        CHANGED
+CM-11(1)  Alerts for Unauthorized Installations                          withdrawn
+CM-11(2)  Prohibit Installation Without Privileged Status                CHANGED
+
+Rev 4 CM-1 (Configuration Management Policy and Procedures) keeps its number in Rev 5; text changed; title -> Policy and Procedures
+Rev 4 CM-2 (Baseline Configuration) keeps its number in Rev 5; text changed
+Rev 4 CM-2(1) (Reviews and Updates) withdrawn in Rev 5: incorporated into CM-2 (Baseline Configuration)
+Rev 4 CM-2(2) (Automation Support for Accuracy / Currency) keeps its number in Rev 5; text changed; title -> Automation Support for Accuracy and Currency
+Rev 4 CM-2(3) (Retention of Previous Configurations) keeps its number in Rev 5; text changed
+Rev 4 CM-2(4) (Unauthorized Software) stays withdrawn; pointer was: incorporated into CM-7 (Least Functionality); in Rev 5: incorporated into CM-7(4) (Unauthorized Software — Deny-by-exception)
+Rev 4 CM-2(5) (Authorized Software) stays withdrawn; pointer was: incorporated into CM-7 (Least Functionality); in Rev 5: incorporated into CM-7(5) (Authorized Software — Allow-by-exception)
+Rev 4 CM-2(6) (Development and Test Environments) keeps its number in Rev 5; text changed
+Rev 4 CM-2(7) (Configure Systems, Components, or Devices for High-risk Areas) keeps its number in Rev 5; text changed; title -> Configure Systems and Components for High-risk Areas
+Rev 4 CM-3 (Configuration Change Control) keeps its number in Rev 5; text changed
+Rev 4 CM-3(1) (Automated Document / Notification / Prohibition of Changes) keeps its number in Rev 5; text changed; title -> Automated Documentation, Notification, and Prohibition of Changes
+Rev 4 CM-3(2) (Test / Validate / Document Changes) keeps its number in Rev 5; text changed; title -> Testing, Validation, and Documentation of Changes
+Rev 4 CM-3(3) (Automated Change Implementation) keeps its number in Rev 5; text changed
+Rev 4 CM-3(4) (Security Representative) keeps its number in Rev 5; text changed; title -> Security and Privacy Representatives
+Rev 4 CM-3(5) (Automated Security Response) keeps its number in Rev 5; text changed
+Rev 4 CM-3(6) (Cryptography Management) keeps its number in Rev 5; text changed
+Rev 4 CM-4 (Security Impact Analysis) keeps its number in Rev 5; text changed; title -> Impact Analyses
+Rev 4 CM-4(1) (Separate Test Environments) keeps its number in Rev 5; text changed
+Rev 4 CM-4(2) (Verification of Security Functions) keeps its number in Rev 5; text changed; title -> Verification of Controls
+Rev 4 CM-5 (Access Restrictions for Change) keeps its number in Rev 5; text changed
+Rev 4 CM-5(1) (Automated Access Enforcement / Auditing) keeps its number in Rev 5; text changed; title -> Automated Access Enforcement and Audit Records
+Rev 4 CM-5(2) (Review System Changes) withdrawn in Rev 5: incorporated into CM-3(7) (Review System Changes)
+Rev 4 CM-5(3) (Signed Components) withdrawn in Rev 5: moved to CM-14 (Signed Components); text changed
+Rev 4 CM-5(4) (Dual Authorization) keeps its number in Rev 5; text changed
+Rev 4 CM-5(5) (Limit Production / Operational Privileges) keeps its number in Rev 5; text changed; title -> Privilege Limitation for Production and Operation
+Rev 4 CM-5(6) (Limit Library Privileges) keeps its number in Rev 5; text changed
+Rev 4 CM-6 (Configuration Settings) keeps its number in Rev 5; text changed
+Rev 4 CM-6(1) (Automated Central Management / Application / Verification) keeps its number in Rev 5; text changed; title -> Automated Management, Application, and Verification
+Rev 4 CM-6(2) (Respond to Unauthorized Changes) keeps its number in Rev 5; text changed
+Rev 4 CM-7 (Least Functionality) keeps its number in Rev 5; text changed
+Rev 4 CM-7(1) (Periodic Review) keeps its number in Rev 5; text changed
+Rev 4 CM-7(2) (Prevent Program Execution) keeps its number in Rev 5; text changed
+Rev 4 CM-7(3) (Registration Compliance) keeps its number in Rev 5; text changed
+Rev 4 CM-7(4) (Unauthorized Software / Blacklisting) keeps its number in Rev 5; text changed; title -> Unauthorized Software — Deny-by-exception
+Rev 4 CM-7(5) (Authorized Software / Whitelisting) keeps its number in Rev 5; text changed; title -> Authorized Software — Allow-by-exception
+Rev 4 CM-8 (Information System Component Inventory) keeps its number in Rev 5; text changed; title -> System Component Inventory
+Rev 4 CM-8(1) (Updates During Installations / Removals) keeps its number in Rev 5; text changed; title -> Updates During Installation and Removal
+Rev 4 CM-8(2) (Automated Maintenance) keeps its number in Rev 5; text changed
+Rev 4 CM-8(3) (Automated Unauthorized Component Detection) keeps its number in Rev 5; text changed
+Rev 4 CM-8(4) (Accountability Information) keeps its number in Rev 5; text changed
+Rev 4 CM-8(5) (No Duplicate Accounting of Components) withdrawn in Rev 5: incorporated into CM-8 (System Component Inventory)
+Rev 4 CM-8(6) (Assessed Configurations / Approved Deviations) keeps its number in Rev 5; text changed; title -> Assessed Configurations and Approved Deviations
+Rev 4 CM-8(7) (Centralized Repository) keeps its number in Rev 5; text changed
+Rev 4 CM-8(8) (Automated Location Tracking) keeps its number in Rev 5; text changed
+Rev 4 CM-8(9) (Assignment of Components to Systems) keeps its number in Rev 5; text changed
+Rev 4 CM-9 (Configuration Management Plan) keeps its number in Rev 5; text changed
+Rev 4 CM-9(1) (Assignment of Responsibility) keeps its number in Rev 5; text changed
+Rev 4 CM-10 (Software Usage Restrictions) keeps its number in Rev 5; text changed
+Rev 4 CM-10(1) (Open Source Software) keeps its number in Rev 5; text changed; title -> Open-source Software
+Rev 4 CM-11 (User-installed Software) keeps its number in Rev 5; text changed
+Rev 4 CM-11(1) (Alerts for Unauthorized Installations) withdrawn in Rev 5: incorporated into CM-8(3) (Automated Unauthorized Component Detection)
+Rev 4 CM-11(2) (Prohibit Installation Without Privileged Status) keeps its number in Rev 5; text changed; title -> Software Installation with Privileged Status
+Rev 5 CM-3(7) (Review System Changes) is new
+Rev 5 CM-3(8) (Prevent or Restrict Configuration Changes) is new
+Rev 5 CM-7(6) (Confined Environments with Limited Privileges) is new
+Rev 5 CM-7(7) (Code Execution in Protected Environments) is new
+Rev 5 CM-7(8) (Binary or Machine Executable Code) is new
+Rev 5 CM-7(9) (Prohibiting The Use of Unauthorized Hardware) is new
+Rev 5 CM-11(3) (Automated Enforcement and Monitoring) is new
+Rev 5 CM-12 (Information Location) is new
+Rev 5 CM-12(1) (Automated Tools to Support Information Location) is new
+Rev 5 CM-13 (Data Action Mapping) is new
+Rev 5 CM-14 (Signed Components) is new
+
+Rev 4 controls with text: 0 same, 45 CHANGED, 5 withdrawn (1 moved, 4 incorporated), 0 absent
+Rev 4 numbers already withdrawn: 5 still listed as withdrawn (2 with a different pointer), 0 reused or reinstated, 0 dropped
+Rev 5: 11 new controls, 0 numbers listed only as withdrawn; 18 titles changed

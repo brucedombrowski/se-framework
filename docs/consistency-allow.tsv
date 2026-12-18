@@ -1,0 +1,21 @@
+# Exceptions to scripts/consistency-check.py. Tab-separated: check, path (a glob),
+# pattern (a regular expression matched against the line or item, or - for any), reason.
+# A row that suppresses nothing is reported, so remove a row when its reason is gone.
+# The check name is a check (schema, index, changelog) or one rule of the terms check.
+check	path	pattern	reason
+phase-number	CHANGELOG.md	-	History. Earlier entries keep the names in use when they were written (phases/README.md, Old paths)
+phase-number	docs/reviews/2026-11-21-documentation-review.md	-	A dated record. It keeps the paths of its baseline
+phase-number	docs/reviews/2026-11-22-consistency.md	-	A dated record. It quotes the leftovers it reports
+phase-number	case-studies/*	\bPhase[ -]?\d	A case study numbers the phases of its own roadmap. These are not framework stages
+phase-number	phases/README.md	`phases/0\d-	The Old paths table maps the numbered files to the new ones
+phase-number	scripts/extract-gguf-from-ollama.sh	Phase 0 validation	The case study's roadmap phase
+notes-field	CHANGELOG.md	-	History: the entry that renamed the field
+notes-field	docs/reviews/*	-	Records and checklists quote the rule
+notes-field	templates/requirements-viewer*	notes	The viewer reads the old name as a documented fallback, and the example carries one legacy field to show it
+vendor-term	templates/local-llm-endpoint.md	OpenAI	Names the wire API the endpoint speaks, not a tool the framework depends on
+vendor-term	templates/backlog-loop-adoption.md	Claude Code	Names the harness the loop's commands (`/loop`, `/backlog`) belong to; the pattern does not work without it
+changelog	CHANGELOG.md	^phases/0\d	Renamed in the V-model restructure (#62); see phases/README.md, Old paths
+changelog	CHANGELOG.md	^case-studies/airgapped-dev-stack	Renamed to windows-laptop-dev-stack (#91)
+changelog	CHANGELOG.md	^docs/v-model-restructure-proposal\.md$	Removed when the restructure landed (#62)
+changelog	CHANGELOG.md	^(scripts/sbom\.sh|docs/svd|docs/standards\.md)$	A path in an adopting project, not in this repository
+changelog	CHANGELOG.md	^templates/_minimal\.json$	A fixture the viewer smoke test writes and removes; never committed

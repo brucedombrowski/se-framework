@@ -1,0 +1,44 @@
+{
+  "document_id": "REQ-2099-001",
+  "title": "Example Requirements Specification (synthetic)",
+  "version": "1.0",
+  "date": "2026-08-27",
+  "status": "DRAFT — synthetic example, not a real baseline",
+  "keyword_convention": "BCP 14 (RFC 2119 + RFC 8174) — keywords normative only in ALL CAPS",
+  "governing_standards": [
+    { "id": "NIST SP 800-53 Rev. 5", "title": "Security and Privacy Controls", "application": "Access control and audit requirements" },
+    { "id": "ISO/IEC/IEEE 29148", "title": "Requirements Engineering", "application": "Context only, not normative (paywalled): vocabulary for requirement structure and traceability" },
+    { "id": "BCP 14", "title": "Requirement Level Keywords (RFC 2119 + RFC 8174)", "application": "Normative language; keywords bind only in ALL CAPS" }
+  ],
+  "open_questions": [
+    { "id": "OQ-1", "question": "Does the retention period apply to derived artifacts as well as source records?", "disposition": "OPEN — needs a ruling before baseline" },
+    { "id": "OQ-2", "question": "Which clock is authoritative for audit timestamps on an airgapped node?", "disposition": "RESOLVED — node-local monotonic clock, reconciled at sync" }
+  ],
+  "assumptions": [
+    { "id": "ASM-1", "text": "The service is reachable only from documentation-reserved address space in test environments.", "consequence": "If a test ever targets a routable address, the isolation argument in VER fails.", "evidence": "Test fixtures pin 192.0.2.0/24 (RFC 5737)." },
+    { "id": "ASM-2", "text": "Operators authenticate before any record is written.", "consequence": "Audit entries can attribute every write to a principal." }
+  ],
+  "categories": [
+    {
+      "name": "Access Control",
+      "standard": "NIST SP 800-53 Rev. 5",
+      "requirements": [
+        { "id": "REQ-1.1", "standard": "NIST SP 800-53 Rev. 5", "section": "AC-5", "text": "The system SHALL enforce separation of duties between the record author and the record approver.", "priority": "mandatory", "verification": "inspection", "rationale": "A single principal holding both roles defeats the approval control entirely.", "notes": "Legacy field: note that this sentence uses lowercase \"should\" nowhere by accident: only ALL CAPS keywords bind." },
+        { "id": "REQ-1.2", "standard": "NIST SP 800-53 Rev. 5", "section": "AC-6", "text": "The system SHOULD grant the least privilege sufficient for the operator's assigned role.", "priority": "recommended", "verification": "analysis" },
+        { "id": "REQ-1.3", "standard": "NIST SP 800-53 Rev. 5", "section": "AC-2", "text": "The system MAY cache role lookups for the duration of a session.", "priority": "optional", "verification": "test", "rationale": "Purely a latency optimization; correctness must not depend on it.", "status": "deleted" }
+      ]
+    },
+    {
+      "name": "Audit Logging",
+      "standard": "NIST SP 800-53 Rev. 5",
+      "requirements": [
+        { "id": "REQ-2.1", "standard": "NIST SP 800-53 Rev. 5", "section": "AU-3", "text": "The system SHALL record the principal, timestamp, and outcome of every write.", "priority": "mandatory", "verification": "test", "rationale": "These three fields are the minimum that makes an entry reconstructable after the fact.", "evidence": [ { "file": "src/audit/writer.py", "pattern": "entry = AuditEntry(principal, now, outcome)" }, { "file": "tests/test_audit.py", "pattern": "def test_entry_has_three_fields" } ] },
+        { "id": "REQ-2.2", "standard": "NIST SP 800-53 Rev. 5", "section": "AU-9", "text": "The system SHALL reject modification of an existing audit entry.", "priority": "mandatory", "verification": "test", "status": "open", "tracking": "#9", "note": "Enforced by convention only; no storage-level guard yet. <b>not markup</b>" }
+      ]
+    }
+  ],
+  "validation_cases": [
+    { "id": "VC-1", "name": "Author cannot self-approve", "description": "A principal who authored a record attempts to approve it.", "tests": "REQ-1.1", "expected_behaviour": "Approval is refused and the attempt is logged." },
+    { "id": "VC-2", "name": "Audit entry is append-only", "description": "A write is issued against an existing audit entry.", "tests": "REQ-2.2", "expected_behaviour": "The write is rejected; the original entry is byte-identical afterwards." }
+  ]
+}

@@ -1,0 +1,131 @@
+# =============================================================================
+# Base .gitignore Template
+# Source: the systems-engineering repository (private; link when public)
+# Derived from: a private shared-tooling repository (link when public)
+# =============================================================================
+# Copy this file to your project as .gitignore and add project-specific
+# entries below the "Project-Specific" section.
+# =============================================================================
+
+# --- OS Files ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editor / IDE Files ---
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- Secrets & Credentials (CRITICAL — never commit) ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.secrets
+secrets.*
+credentials.*
+*.credential
+api_key*
+apikey*
+
+# --- SSH Keys ---
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*.pub
+known_hosts
+authorized_keys
+
+# --- GPG Keys ---
+*.gpg
+*.asc
+secring.*
+pubring.*
+
+# --- AWS Credentials ---
+.aws/
+aws_access_key*
+aws_secret*
+
+# --- Controlled Unclassified Information (CUI) ---
+CUI*.*
+*CUI*
+*-CUI-*
+
+# --- Personally Identifiable Information (PII) ---
+PII*.*
+*PII*
+*-PII-*
+
+# --- Security Scan Results ---
+.scans/
+*-Scan-Results.md
+.allowlists/
+.assessments/
+.verification/
+
+# --- Vulnerability Scan Outputs (SENSITIVE) ---
+nmap-*.txt
+nmap-*.xml
+lynis-*.txt
+lynis-*.dat
+openvas-*.xml
+vulnerability-scan-*.txt
+host-inventory*.txt
+*-inventory-*.txt
+
+# --- Log Files ---
+*.log
+logs/
+
+# --- Database Dumps ---
+*.sql
+*.dump
+*.bak
+
+# --- Temporary Files ---
+*.tmp
+*.temp
+~$*
+
+# --- Generated Release Documents ---
+# scripts/svd.sh writes the Software Version Description here. It names its
+# own commit, so committing it would make it stale: CI attaches it to the
+# release instead (see templates/svd-release-workflow.md).
+build/svd/
+
+# --- AI agent tool state ---
+# Ignore the per-user settings an AI coding tool writes, not the tool's whole
+# directory: a shared settings or permission file that the project reviews is
+# committed. Add the local files of the tool in use.
+.claude/settings.local.json
+
+# --- Cache ---
+.cache/
+
+# =============================================================================
+# Project-Specific (add entries below for your project type)
+# =============================================================================
+# LaTeX:      *.aux, *.bbl, *.blg, *.out, *.toc, *.fls, *.fdb_latexmk,
+#             *.synctex.gz, *.nav, *.snm, *.vrb, *.bcf, *.run.xml
+# Node.js:    node_modules/, dist/, .next/
+# Python:     __pycache__/, *.pyc, .venv/, .eggs/
+# PowerShell: *.Locked, *_Test_*/
+# Bash:       .builds/, .dist/
+# Local LLM:  *.gguf, *.safetensors, payload/, models/blobs/
+#             Model weights are multi-GB. Committing one means a git filter-repo
+#             history rewrite to undo, which breaks every existing clone.

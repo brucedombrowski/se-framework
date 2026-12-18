@@ -1,0 +1,7 @@
+Rev 4 controls with text: 0 same, 739 CHANGED, 87 withdrawn (33 moved, 53 incorporated), 0 absent
+Rev 4 numbers already withdrawn: 95 still listed as withdrawn (10 with a different pointer), 1 reused or reinstated, 0 dropped
+Rev 5: 274 new controls, 0 numbers listed only as withdrawn; 255 titles changed
+
+Rev 4 CP-10(3) (Compensating Security Controls) stays withdrawn; pointer was: incorporated into https://doi.org/10.6028/NIST.SP.800-53r4; in Rev 5: no pointer given
+Rev 4 SC-19 (Voice Over Internet Protocol) withdrawn in Rev 5: no pointer given
+Rev 4 SI-2(4) (Automated Patch Management Tools) was withdrawn; Rev 5 REINSTATES it under the same title

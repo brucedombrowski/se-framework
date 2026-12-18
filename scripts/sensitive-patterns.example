@@ -1,0 +1,24 @@
+# Template for the private pattern file of scripts/sensitivity-check.py.
+#
+# Copy this file to ~/.config/systems-engineering/sensitive-patterns.tsv (the
+# default path, outside the repository; chmod 600). The check finds it with no
+# shell-profile change. Overrides: --patterns FILE, or SENSITIVITY_PATTERNS; a
+# git-ignored .sensitive-patterns at the repository root is the last fallback. Then
+# replace each placeholder with the real pattern from the private list (the
+# private comments on issues #82 and #121). NEVER commit the filled-in file, and
+# never put a real pattern in this template.
+#
+# One pattern per line: label<TAB>regular expression. Matching ignores case; wrap a
+# part in (?-i:...) to make it case-sensitive (do this for short acronyms, with \b
+# on both sides). The label is a category and is all the check prints. Keep these
+# labels: docs/sensitivity-allow.tsv refers to them.
+employer	\bExample[ ]Corp\b
+agency-as-employer	\bExample[ ]Agency[- ](?:VPN|network|laptop)\b
+agency-policy-id	EXAMPLE[ ]POLICY[ ]1234
+agency-centre	(?-i:\bExample[ ]Centre\b)
+team-acronym	(?-i:\bXYZQ\b)
+internal-system	(?-i:\bEXSYS1\b|\bEXSYS2\b)
+source-project	Example[-_]Source[-_]Project
+private-repo-name	Example[-_]Private[-_]Repo
+owner-name	\bFirstname[ ]Lastname\b
+bench-hardware	\bExample[ ]Bench[ ]Model\b

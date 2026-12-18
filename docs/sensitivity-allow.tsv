@@ -1,0 +1,11 @@
+# Exceptions to scripts/sensitivity-check.py. Tab-separated: rule (a generic rule or a
+# private label), path, scope (tree, or site for a file on the Pages include list),
+# count (lines allowed to match, exact), reason. The reason names a category and a
+# finding or judgment call of docs/reviews/2026-11-22-sensitivity.md. NEVER put the
+# matched text in this file. A row whose count is wrong, high or low, fails the check.
+rule	path	scope	count	reason
+account-handle	CHANGELOG.md	tree	2	The repository's own compare and release links; accepted (R5-14, #121 answer 6)
+account-handle	docs/DI-SE-001-process-overview.tex	tree	1	The repository's own URL on the overview; accepted (R5-14, #121 answer 6)
+account-handle	docs/DI-SE-001-process-overview.pdf	tree	1	The same URL in the built PDF; accepted (R5-14, #121 answer 6)
+agency-centre	CHANGELOG.md	tree	6	History entries name a public source repository, not an employer link; kept by the owner (R5-01, applied #121 answer 1)
+owner-name	LICENSE	tree	1	The copyright line needs a legal name; accepted (R5-13, #121 answer 6)

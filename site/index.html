@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systems Engineering — Requirements Viewer</title>
+<style>
+  /* Landing page for the public site. Palette matches the viewer. */
+  :root {
+    --bg: #ffffff; --fg: #1a1a2e; --muted: #5a5a72; --line: #d8d8e4;
+    --card: #f6f6fa; --accent: #2b4c7e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14141c; --fg: #e8e8f0; --muted: #9a9ab0; --line: #34344a;
+      --card: #1d1d29; --accent: #8fb4e8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.1rem; margin: 2.25rem 0 .5rem; border-bottom: 1px solid var(--line);
+       padding-bottom: .3rem; }
+  p, li { overflow-wrap: anywhere; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; }
+  a { color: var(--accent); }
+  .open { display: inline-block; padding: .6rem 1rem; border: 1px solid var(--accent);
+          border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .open:hover, .open:focus { background: var(--card); }
+  code { background: var(--card); padding: .1em .4em; border-radius: 4px; font-size: .9em; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+        padding: .75rem; overflow-x: auto; font-size: .85rem; }
+  pre code { background: none; padding: 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Requirements Viewer</h1>
+  <p class="lede">A single-page viewer for reviewing machine-readable requirements
+    documents, hosted here with a synthetic example.</p>
+
+  <p><a class="open" href="templates/requirements-viewer.html">Open the viewer with the example</a></p>
+
+  <h2>What it does</h2>
+  <p>The viewer fetches a requirements document (JSON) when the page loads and
+    renders it for reading: open questions, assumptions, requirements by category,
+    validation cases and governing standards. It embeds no requirement content, so
+    there is no second copy to drift from the source.</p>
+  <p>Each item takes a verdict (OK, Issue or Discuss) and a comment. That markup is
+    kept in your browser's <code>localStorage</code> and nowhere else. You can
+    export it as a JSON file, or open a prefilled GitHub issue that you submit
+    yourself. The viewer never posts anything on its own.</p>
+  <p>The example document is synthetic. It shows the shape of a requirements
+    specification and is not a real baseline.</p>
+
+  <h2>Which documents it can load</h2>
+  <p>The <code>?doc=</code> parameter is accepted only as a relative path, so the
+    viewer loads requirements JSON <strong>only from this same site</strong>. A
+    value with a scheme (<code>https:</code>…) or a leading <code>//</code> is
+    ignored, and the viewer falls back to the example. This is deliberate: a
+    crafted link cannot point the viewer at another host.</p>
+  <pre><code>templates/requirements-viewer.html?doc=../requirements/REQ-2099-001.json</code></pre>
+  <p>To review a different project's document, do one of these:</p>
+  <ul>
+    <li>Publish that document on this site, next to the example, and link to it
+      with a relative <code>?doc=</code> path.</li>
+    <li>Host the viewer in that project. It is one HTML file with no dependencies:
+      copy it in, point it at the project's JSON, and serve it over HTTP.</li>
+  </ul>
+
+  <h2>Filing a review</h2>
+  <p>"File review as GitHub issue" opens a prefilled issue in the repository named
+    by <code>?repo=owner/name</code>. The link above names this site's repository,
+    which is private, so that button works only for people with access to it.
+    "Export review file" works for everyone.</p>
+
+  <footer>Everything on this site is published from an explicit include list.</footer>
+</main>
+</body>
+</html>

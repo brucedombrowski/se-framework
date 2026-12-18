@@ -1,0 +1,95 @@
+{
+  "document_id": "REQ-2026-001",
+  "title": "Agent Loop Requirements Specification",
+  "version": "1.1",
+  "date": "2026-11-22",
+  "keyword_convention": "BCP 14 (RFC 2119 + RFC 8174) — keywords normative only in ALL CAPS",
+  "categories": [
+    {
+      "name": "Work items and recurring activities",
+      "standard": "Project-derived (owner directive, issue #111)",
+      "requirements": [
+        {
+          "id": "REQ-1.1",
+          "standard": "Project-derived (owner directive, issue #111)",
+          "section": "What",
+          "text": "Every work item (GitHub issue) SHALL have closure criteria, except those recorded in the risk register as accepted, each with a written reason, an owner and a review trigger.",
+          "priority": "mandatory",
+          "verification": "inspection",
+          "note": "Met by the written rule and by giving knob-change issues a closure criterion (applied, then closed). Inspection only: no script checks that each issue states its criteria. No exception is recorded: RISK-1 is closed.",
+          "evidence": [
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "**Every issue has closure criteria:** a stated condition that, once met, lets it be closed."
+            },
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "**One exception: `knob-change` issues.** The Dev Lead closes an"
+            }
+          ]
+        },
+        {
+          "id": "REQ-1.2",
+          "standard": "Project-derived (owner directive, issue #111)",
+          "section": "What; Stage 2",
+          "text": "Each occurrence of a recurring activity SHALL be recorded as a dated record.",
+          "priority": "mandatory",
+          "verification": "inspection",
+          "note": "Usage reviews are dated files under docs/usage-reviews/. Knob changes are knob-change issues plus commits to docs/loop-policy.toml.",
+          "evidence": [
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "**Each occurrence of a recurring activity is a dated record.**"
+            },
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "The review is a dated record: a file named `docs/usage-reviews/YYYY-MM-DD.md`, by the UTC date it is written."
+            },
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "**The Dev Lead may commit files in `docs/usage-reviews/` directly to `main`.**"
+            },
+            {
+              "file": "docs/usage-reviews/2026-11-21.md",
+              "pattern": "| **Written** | 2026-11-21T19:36:31Z |"
+            },
+            {
+              "file": "docs/usage-reviews/2026-11-22.md",
+              "pattern": "| **Written** | 2026-11-22T14:34:28Z |"
+            },
+            {
+              "file": "docs/agent-contract.md",
+              "pattern": "The Product Owner files an issue titled `Knob: <section.key> = <value>`, with the `knob-change` label."
+            },
+            {
+              "file": "docs/loop-policy.toml",
+              "pattern": "# Each knob change is a change record: its issue, and its commit here. This file's git history is the change log:"
+            }
+          ]
+        },
+        {
+          "id": "REQ-1.3",
+          "standard": "Project-derived (owner directive, issue #111)",
+          "section": "Stage 1, item 1",
+          "text": "An open issue that has no closure criteria SHALL carry the `standing` label.",
+          "priority": "mandatory",
+          "verification": "inspection",
+          "status": "deleted",
+          "deleted_in": "1.1",
+          "note": "Dropped outright, with no successor: the `standing` label is retired. It marked issues with no closure criteria, and with REQ-1.1 and REQ-1.2 met there are none (DM-2026-002)."
+        },
+        {
+          "id": "REQ-1.4",
+          "standard": "Project-derived (owner directive, issue #111)",
+          "section": "Stage 1, item 1",
+          "text": "The backlog loop SHALL NOT pick an issue labelled `standing` as work, and lists and counts of open work SHALL leave such issues out.",
+          "priority": "mandatory",
+          "verification": "inspection",
+          "status": "deleted",
+          "deleted_in": "1.1",
+          "note": "Dropped outright, with no successor: the loop and open-work lists no longer test for the retired `standing` label (DM-2026-002)."
+        }
+      ]
+    }
+  ]
+}
